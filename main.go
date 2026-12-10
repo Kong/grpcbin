@@ -12,6 +12,7 @@ import (
 	"os/signal"
 	"strings"
 	"syscall"
+	"time"
 
 	"golang.org/x/crypto/acme/autocert"
 
@@ -139,9 +140,10 @@ func main() {
 	go func() {
 		var (
 			creds   credentials.TransportCredentials
-			httpSrv = &http.Server{
-				Addr: *secureAddr,
-			}
+		httpSrv = &http.Server{
+			Addr:        *secureAddr,
+			ReadTimeout: 5 * time.Second,
+		}
 		)
 
 		// initialize tls configuration and grpc credentials based on production/development environment
